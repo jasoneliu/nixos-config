@@ -12,6 +12,7 @@
     ./neovim.nix
     ./niri.nix
     ./noctalia.nix
+    ./starship.nix
     ./vscodium.nix
     ./yazi.nix
     ./zsh.nix
