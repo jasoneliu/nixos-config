@@ -71,7 +71,7 @@ let
       css = 700
 
       [buildPlans.Iosevka.widths.Normal]
-      shape = 600
+      shape = 500
       menu = 5
       css = "normal"
 
