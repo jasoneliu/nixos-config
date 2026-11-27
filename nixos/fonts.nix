@@ -6,6 +6,7 @@
 
 let
   # Use Satoshi with proportional numerals and alternate t (with tail)
+  # https://www.fontshare.com/fonts/satoshi
   satoshi =
     pkgs.runCommandLocal "satoshi"
       {
