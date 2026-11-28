@@ -23,8 +23,12 @@ let
           # Freeze proportional numerals and alternate t as default glyphs
           pyftfeatfreeze -f 'pnum,ss03' "$font" "$outpath"
 
-          # Strip tabular numerals to prevent apps from overriding proportional numerals
-          pyftsubset "$outpath" --output-file="$outpath" --unicodes='*' --layout-features-='tnum'
+          # Strip tabular numerals to prevent apps from overriding proportional
+          # numerals
+          pyftsubset "$outpath" \
+            --output-file="$outpath" \
+            --unicodes='*' \
+            --layout-features-='tnum'
         done
       '';
 

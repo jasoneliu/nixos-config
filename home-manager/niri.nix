@@ -145,7 +145,7 @@
           }
           {
             # Add blur to inactive windows
-            # Window stays active when switching workspaces or opening the overview
+            # Window stays active when switching workspaces or opening overview
             window-rule = {
               match._props = {
                 is-active = false;
@@ -276,7 +276,7 @@
             "screenshot-window"
           ];
 
-          # ------------------------------ User ------------------------------
+          # ------------------------------- User -------------------------------
 
           # Applications
           "Mod+Return".spawn = kitty;
@@ -301,7 +301,7 @@
             "session"
           ];
 
-          # ------------------------------ Niri ------------------------------
+          # ------------------------------- Niri -------------------------------
 
           # Hotkey overlay
           "Mod+Shift+Slash".show-hotkey-overlay = { };
@@ -315,7 +315,7 @@
           # Exit niri
           "Mod+Ctrl+Escape".quit = { };
 
-          # ------------------------------ Columns + Windows ------------------------------
+          # ------------------------ Columns + Windows -------------------------
 
           # Close window
           "Mod+Q" = {
@@ -391,7 +391,8 @@
           "Mod+BracketLeft".consume-or-expel-window-left = { };
           "Mod+BracketRight".consume-or-expel-window-right = { };
 
-          # Consume one window from the right to the bottom of the focused column
+          # Consume one window from the right to the bottom of the focused
+          # column
           "Mod+Comma".consume-window-into-column = { };
 
           # Expel the bottom window from the focused column to the right
@@ -410,7 +411,7 @@
           # Center all fully visible columns
           "Mod+Ctrl+C".center-visible-columns = { };
 
-          # ------------------------------ Resizing ------------------------------
+          # ----------------------------- Resizing -----------------------------
 
           # Cycle through preset column widths / window heights
           "Mod+R".switch-preset-column-width = { };
@@ -430,13 +431,14 @@
           # Fullscreen window
           "Mod+Shift+F".fullscreen-window = { };
 
-          # Expand the focused column to fill space not taken up by other fully visible columns
+          # Expand the focused column to fill space not taken up by other fully
+          # visible columns
           "Mod+Ctrl+F".expand-column-to-available-width = { };
 
           # Maximize window to edges of the screen
           "Mod+M".maximize-window-to-edges = { };
 
-          # ------------------------------ Workspaces ------------------------------
+          # ---------------------------- Workspaces ----------------------------
 
           # Toggle overview
           "Mod+Tab" = {
@@ -496,7 +498,7 @@
           "Mod+Shift+U".move-workspace-down = { };
           "Mod+Shift+Y".move-workspace-up = { };
 
-          # ------------------------------ Monitors ------------------------------
+          # ----------------------------- Monitors -----------------------------
 
           # Focus monitor
           "Mod+Shift+Left".focus-monitor-left = { };

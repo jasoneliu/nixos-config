@@ -173,7 +173,8 @@
         # Always handle lid events, ignoring inhibitor locks
         LidSwitchIgnoreInhibited = "yes";
 
-        # Add short lid event cooldown to detect hotplugged devices (e.g. external monitors or docks)
+        # Add short lid event cooldown to detect hotplugged devices (e.g.
+        # external monitors or docks)
         HoldoffTimeoutSec = "1s";
       };
     };
