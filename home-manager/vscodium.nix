@@ -27,6 +27,7 @@
 
         # Formatting
         "editor.formatOnSave" = true;
+        "editor.rulers" = [ 80 ];
         "prettier.printWidth" = 80;
         "prettier.proseWrap" = "always";
       };
