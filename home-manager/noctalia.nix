@@ -13,6 +13,9 @@
     enable = true;
 
     settings = {
+      audio = {
+        enable_sounds = false;
+      };
       backdrop = {
         blur_intensity = 0.3;
         enabled = true;
