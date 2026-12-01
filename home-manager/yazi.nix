@@ -1,4 +1,8 @@
 {
+  pkgs,
+  ...
+}:
+{
   programs.yazi = {
     enable = true;
 
@@ -21,7 +25,18 @@
           run = "cd ~/nixos-config";
           desc = "Go to ~/nixos-config";
         }
+
+        # Map right arrow to smart enter
+        {
+          on = "<Right>";
+          run = "plugin smart-enter";
+          desc = "Enter the child directory, or open the file";
+        }
       ];
+    };
+
+    plugins = {
+      inherit (pkgs.yaziPlugins) smart-enter;
     };
   };
 }
