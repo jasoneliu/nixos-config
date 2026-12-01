@@ -26,6 +26,26 @@
           desc = "Go to ~/nixos-config";
         }
 
+        # Map gp to go to ~/Pictures
+        {
+          on = [
+            "g"
+            "p"
+          ];
+          run = "cd ~/Pictures";
+          desc = "Go to ~/Pictures";
+        }
+
+        # Map gs to go to ~/Pictures/Screenshots
+        {
+          on = [
+            "g"
+            "s"
+          ];
+          run = "cd ~/Pictures/Screenshots";
+          desc = "Go to ~/Pictures/Screenshots";
+        }
+
         # Map right arrow to smart enter
         {
           on = "<Right>";
