@@ -13,10 +13,18 @@
     vimAlias = true;
 
     plugins = with pkgs.vimPlugins; [
+      nvim-treesitter.withAllGrammars
       rose-pine
     ];
 
     initLua = ''
+      -- Enable syntax highlighting
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function()
+          pcall(vim.treesitter.start)
+        end,
+      })
+
       -- Use rose pine theme
       require("rose-pine").setup({
         variant = "main",
