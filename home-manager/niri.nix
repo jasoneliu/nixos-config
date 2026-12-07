@@ -1,9 +1,14 @@
 {
   config,
   inputs,
+  lib,
   pkgs,
   ...
 }:
+
+let
+  rosePine = import ../lib/rose-pine.nix { inherit lib; };
+in
 {
   wayland.windowManager.niri = {
     enable = true;
@@ -92,7 +97,7 @@
           # Configure focus ring
           focus-ring = {
             width = 3;
-            active-color = "rgba(235, 188, 186, 0.6)";
+            active-color = rosePine.convertHexToRgba rosePine.palette.rose 0.6;
           };
 
           # Configure struts

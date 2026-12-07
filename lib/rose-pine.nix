@@ -39,6 +39,15 @@ let
       b = channel 5;
     };
 
+  # Convert a hex color and alpha value to a CSS rgba() string
+  # Example: "#ebbcba" 0.6 -> "rgba(235, 188, 186, 0.6)"
+  convertHexToRgba =
+    hex: alpha:
+    let
+      rgb = convertHexToRgb hex;
+    in
+    "rgba(${toString rgb.r}, ${toString rgb.g}, ${toString rgb.b}, ${toString alpha})";
+
   # Compute the distance between two RGB colors using redmean
   # https://en.wikipedia.org/wiki/Color_difference#sRGB
   computeRgbDistance =
@@ -182,6 +191,8 @@ let
 in
 {
   inherit
+    palette
+    convertHexToRgba
     convertHexToRosePineHex
     recolorStyleTokenToRosePine
     ;
