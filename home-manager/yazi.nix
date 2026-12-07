@@ -1,10 +1,30 @@
 {
+  lib,
   pkgs,
   ...
 }:
+
+let
+  rosePine = import ../lib/rose-pine.nix { inherit lib; };
+
+  defaultTheme = lib.importTOML "${pkgs.yazi-unwrapped.srcs.code_src}/yazi-config/preset/theme-dark.toml";
+
+  # Remap the fg color of each icon rule to the closest Rosé Pine hex
+  recolorIconRules = map (
+    iconRule:
+    iconRule
+    // lib.optionalAttrs (iconRule ? fg) {
+      fg = rosePine.convertHexToRosePineHex iconRule.fg;
+    }
+  );
+in
 {
   programs.yazi = {
     enable = true;
+
+    plugins = {
+      inherit (pkgs.yaziPlugins) smart-enter;
+    };
 
     # Add an extra space between file icons and file names
     initLua = ''
@@ -55,8 +75,14 @@
       ];
     };
 
-    plugins = {
-      inherit (pkgs.yaziPlugins) smart-enter;
+    theme = {
+      # Recolor icons to use Rosé Pine theme
+      icon = {
+        dirs = recolorIconRules defaultTheme.icon.dirs;
+        files = recolorIconRules defaultTheme.icon.files;
+        exts = recolorIconRules defaultTheme.icon.exts;
+        conds = recolorIconRules defaultTheme.icon.conds;
+      };
     };
   };
 }
