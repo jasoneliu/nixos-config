@@ -25,7 +25,7 @@
         end,
       })
 
-      -- Use rose pine theme
+      -- Use Rosé Pine theme
       require("rose-pine").setup({
         variant = "main",
       })
