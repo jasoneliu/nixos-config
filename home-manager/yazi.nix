@@ -75,7 +75,374 @@ in
       ];
     };
 
+    # Theme based on https://github.com/rose-pine/yazi/blob/main/flavors/rose-pine.yazi/flavor.toml
     theme = {
+      app = {
+        overall = {
+          bg = rosePine.palette.base;
+        };
+      };
+
+      mgr = {
+        cwd = {
+          fg = rosePine.palette.foam;
+        };
+
+        # Find
+        find_keyword = {
+          fg = rosePine.palette.gold;
+          bold = true;
+          italic = true;
+          underline = true;
+        };
+        find_position = {
+          fg = rosePine.palette.iris;
+          bg = "reset";
+          bold = true;
+          italic = true;
+        };
+
+        # Symlink
+        symlink_target = {
+          italic = true;
+        };
+
+        # Marker
+        marker_copied = {
+          fg = rosePine.palette.pine;
+          bg = rosePine.palette.pine;
+        };
+        marker_cut = {
+          fg = rosePine.palette.love;
+          bg = rosePine.palette.love;
+        };
+        marker_marked = {
+          fg = rosePine.palette.rose;
+          bg = rosePine.palette.rose;
+        };
+        marker_selected = {
+          fg = rosePine.palette.gold;
+          bg = rosePine.palette.gold;
+        };
+
+        # Count
+        count_copied = {
+          fg = rosePine.palette.text;
+          bg = rosePine.palette.pine;
+        };
+        count_cut = {
+          fg = rosePine.palette.text;
+          bg = rosePine.palette.love;
+        };
+        count_selected = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.gold;
+        };
+
+        # Border
+        border_style = {
+          fg = rosePine.palette.highlightHigh;
+        };
+      };
+
+      tabs = {
+        active = {
+          fg = rosePine.palette.text;
+          bg = rosePine.palette.pine;
+          bold = true;
+        };
+        inactive = {
+          fg = rosePine.palette.pine;
+          bg = rosePine.palette.text;
+        };
+      };
+
+      mode = {
+        normal_main = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.foam;
+          bold = true;
+        };
+        normal_alt = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.text;
+          bold = true;
+        };
+
+        # Select mode
+        select_main = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.love;
+          bold = true;
+        };
+        select_alt = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.text;
+          bold = true;
+        };
+
+        # Unset mode
+        unset_main = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.love;
+          bold = true;
+        };
+        unset_alt = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.text;
+          bold = true;
+        };
+      };
+
+      status = {
+        overall = {
+          bg = rosePine.palette.base;
+        };
+
+        # Permissions
+        perm_type = {
+          fg = rosePine.palette.iris;
+        };
+        perm_read = {
+          fg = rosePine.palette.gold;
+        };
+        perm_write = {
+          fg = rosePine.palette.love;
+        };
+        perm_exec = {
+          fg = rosePine.palette.foam;
+        };
+
+        # Progress
+        progress_label = {
+          fg = rosePine.palette.text;
+          bold = true;
+        };
+        progress_normal = {
+          fg = rosePine.palette.pine;
+          bg = rosePine.palette.highlightLow;
+        };
+      };
+
+      which = {
+        mask = {
+          bg = rosePine.palette.surface;
+        };
+        cand = {
+          fg = rosePine.palette.foam;
+        };
+        rest = {
+          fg = rosePine.palette.muted;
+        };
+        desc = {
+          fg = rosePine.palette.gold;
+        };
+        separator_style = {
+          fg = rosePine.palette.muted;
+        };
+      };
+
+      confirm = {
+        border = {
+          fg = rosePine.palette.highlightHigh;
+        };
+        title = {
+          fg = rosePine.palette.love;
+          bold = true;
+        };
+        body = {
+          fg = rosePine.palette.text;
+        };
+        list = {
+          fg = rosePine.palette.text;
+        };
+        btn_yes = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.pine;
+          bold = true;
+        };
+        btn_no = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.text;
+          bold = true;
+        };
+        btn_labels = [
+          "  [y]es  "
+          "  (n)o  "
+        ];
+      };
+
+      spot = {
+        border = {
+          fg = rosePine.palette.highlightHigh;
+        };
+        title = {
+          fg = rosePine.palette.foam;
+          bold = true;
+        };
+
+        # Table
+        tbl_col = {
+          fg = rosePine.palette.foam;
+        };
+        tbl_cell = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.gold;
+          bold = true;
+        };
+      };
+
+      notify = {
+        title_info = {
+          fg = rosePine.palette.pine;
+        };
+        title_warn = {
+          fg = rosePine.palette.gold;
+        };
+        title_error = {
+          fg = rosePine.palette.love;
+        };
+      };
+
+      pick = {
+        border = {
+          fg = rosePine.palette.pine;
+        };
+        active = {
+          fg = rosePine.palette.iris;
+          bold = true;
+        };
+        inactive = {
+          fg = rosePine.palette.subtle;
+        };
+      };
+
+      input = {
+        border = {
+          fg = rosePine.palette.pine;
+        };
+        title = {
+          bold = true;
+        };
+        value = {
+          fg = rosePine.palette.text;
+        };
+      };
+
+      cmp = {
+        border = {
+          fg = rosePine.palette.pine;
+        };
+        active = {
+          bg = rosePine.palette.text;
+          fg = rosePine.palette.base;
+          bold = true;
+        };
+        inactive = {
+          fg = rosePine.palette.subtle;
+        };
+
+        # Icons
+        icon_folder = "";
+      };
+
+      tasks = {
+        border = {
+          fg = rosePine.palette.pine;
+        };
+        title = {
+          bold = true;
+        };
+        hovered = {
+          fg = rosePine.palette.iris;
+          bold = true;
+          reversed = true;
+        };
+      };
+
+      help = {
+        on = {
+          fg = rosePine.palette.foam;
+        };
+        run = {
+          fg = rosePine.palette.iris;
+        };
+        desc = {
+          fg = rosePine.palette.gold;
+        };
+        footer = {
+          fg = rosePine.palette.base;
+          bg = rosePine.palette.text;
+        };
+      };
+
+      filetype = {
+        rules = [
+          # Images
+          {
+            mime = "image/*";
+            fg = rosePine.palette.iris;
+          }
+
+          # Media
+          {
+            mime = "{audio,video}/*";
+            fg = rosePine.palette.gold;
+          }
+
+          # Archives
+          {
+            mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
+            fg = rosePine.palette.love;
+          }
+
+          # Documents
+          {
+            mime = "application/{pdf,doc,rtf}";
+            fg = rosePine.palette.rose;
+          }
+
+          # Empty files
+          {
+            mime = "inode/empty";
+            fg = rosePine.palette.love;
+          }
+
+          # Special files
+          {
+            url = "*";
+            is = "orphan";
+            fg = rosePine.palette.base;
+            bg = rosePine.palette.love;
+          }
+          {
+            url = "*";
+            is = "exec";
+            fg = rosePine.palette.foam;
+          }
+
+          # Dummy files
+          {
+            url = "*";
+            is = "dummy";
+            fg = rosePine.palette.base;
+            bg = rosePine.palette.love;
+          }
+          {
+            url = "*/";
+            is = "dummy";
+            fg = rosePine.palette.base;
+            bg = rosePine.palette.love;
+          }
+
+          # Fallback
+          {
+            url = "*";
+            fg = rosePine.palette.text;
+          }
+        ];
+      };
+
       # Recolor icons to use Rosé Pine theme
       icon = {
         dirs = recolorIconRules defaultTheme.icon.dirs;
