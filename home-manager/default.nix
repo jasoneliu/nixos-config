@@ -14,6 +14,7 @@
     ./noctalia.nix
     ./starship.nix
     ./vscodium.nix
+    ./xdg.nix
     ./yazi.nix
     ./zsh.nix
   ];
@@ -25,6 +26,8 @@
     packages = with pkgs; [
       chromium # Primarly for VIA
       fastfetch
+      imv
+      mpv
       nixfmt
       playerctl
       xwayland-satellite
