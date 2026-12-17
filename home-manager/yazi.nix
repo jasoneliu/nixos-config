@@ -151,6 +151,17 @@ in
         };
       };
 
+      indicator = {
+        current = {
+          bold = true;
+          reversed = true;
+        };
+
+        preview = {
+          reversed = true;
+        };
+      };
+
       tabs = {
         active = {
           fg = rosePine.palette.text;
