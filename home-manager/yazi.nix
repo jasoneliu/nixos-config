@@ -380,25 +380,25 @@ in
         rules = [
           # Images
           {
-            mime = "image/*";
+            mime = "**/image/*";
             fg = rosePine.palette.iris;
           }
 
           # Media
           {
-            mime = "{audio,video}/*";
+            mime = "**/{audio,video}/*";
             fg = rosePine.palette.gold;
           }
 
           # Archives
           {
-            mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
+            mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
             fg = rosePine.palette.love;
           }
 
           # Documents
           {
-            mime = "application/{pdf,doc,rtf}";
+            mime = "**/application/{pdf,doc,rtf}";
             fg = rosePine.palette.rose;
           }
 
@@ -408,7 +408,7 @@ in
             fg = rosePine.palette.love;
           }
 
-          # Special files
+          # Special file
           {
             url = "*";
             is = "orphan";
@@ -421,7 +421,7 @@ in
             fg = rosePine.palette.foam;
           }
 
-          # Dummy files
+          # Dummy file
           {
             url = "*";
             is = "dummy";
@@ -437,7 +437,7 @@ in
 
           # Fallback
           {
-            url = "*";
+            url = "*/";
             fg = rosePine.palette.text;
           }
         ];
