@@ -23,11 +23,14 @@ in
     enable = true;
 
     plugins = {
-      inherit (pkgs.yaziPlugins) smart-enter;
+      inherit (pkgs.yaziPlugins) full-border smart-enter;
     };
 
-    # Add an extra space between file icons and file names
     initLua = ''
+      -- Add full border
+      require("full-border"):setup()
+
+      -- Add an extra space between file icons and file names
       local old_icon = Entity.icon
       function Entity:icon()
       	return ui.Line({ old_icon(self), " " })
