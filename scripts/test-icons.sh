@@ -48,7 +48,7 @@ query_yazi '
   map (x: x.name) t.icon.files
   ++ map (x: "sample." + x.name) t.icon.exts
   ++ [ "no-extension-file" ]
-' | xargs -d '\n' touch
+' | xargs -d '\n' sh -c 'printf " " | tee "$@" >/dev/null 2>&1' _
 
 # Create Starship files from detect_files and detect_extensions
 query_starship '
@@ -58,11 +58,19 @@ query_starship '
       pkgs.lib.concatMap (p: p.default.detect_extensions or []) props
     )
   )
-' | xargs -r -d '\n' touch
+' | xargs -d '\n' sh -c 'printf " " | tee "$@" >/dev/null 2>&1' _
 
-# Create Yazi special filesystem statse from [icon.conds]
+# Create Yazi special filesystem states from [icon.conds]
 touch executable-file && chmod +x executable-file   # Executable file (exec)
 ln -s does-not-exist orphan-symlink                 # Broken symlink (orphan)
 ln -s executable-file valid-symlink                 # Working symlink (link)
 mkdir -m 1777 sticky-dir                            # Sticky directory (sticky)
 mkfifo named-pipe.fifo                              # Named pipe (fifo)
+
+# Create files with file signatures to test Yazi's [filetype] MIME rules
+printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR' > mime-image.png      # Image
+printf '\xff\xfb\x90\x00' > mime-audio.mp3                         # Audio
+printf '\x00\x00\x00\x18ftypmp42' > mime-video.mp4                 # Video
+{ printf 'PK\x05\x06'; head -c 18 /dev/zero; } > mime-archive.zip  # Archive
+printf '%%PDF-1.4\n' > mime-document.pdf                           # Document
+touch mime-empty-file                                              # Empty
