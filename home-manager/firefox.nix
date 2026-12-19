@@ -34,6 +34,7 @@
       settings = {
         "browser.search.region" = "US";
         "browser.aboutConfig.showWarning" = false;
+        "signon.management.page.breach-alerts.enabled" = false;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
 
