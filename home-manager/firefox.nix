@@ -87,6 +87,7 @@
         };
       };
 
+      # Configure about:config
       settings = {
         "browser.aboutConfig.showWarning" = false;
         "browser.search.region" = "US";
@@ -101,6 +102,7 @@
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
 
+      # Install extensions
       extensions = {
         packages = with pkgs.nur.repos.rycee.firefox-addons; [
           bitwarden
