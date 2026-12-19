@@ -30,6 +30,11 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    rose-pine-gtk = {
+      url = "github:rose-pine/gtk";
+      flake = false;
+    };
   };
 
   outputs =

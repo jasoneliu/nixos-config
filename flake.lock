@@ -177,7 +177,24 @@
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
-        "nur": "nur"
+        "nur": "nur",
+        "rose-pine-gtk": "rose-pine-gtk"
+      }
+    },
+    "rose-pine-gtk": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793286211,
+        "narHash": "sha256-5+sC3SiW6HIruR86kbr0GjfoJLbiGg1VIR6fzCMm2i0=",
+        "owner": "rose-pine",
+        "repo": "gtk",
+        "rev": "598be13da94f7083ddfc65d3601690ce650ea244",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rose-pine",
+        "repo": "gtk",
+        "type": "github"
       }
     }
   },
