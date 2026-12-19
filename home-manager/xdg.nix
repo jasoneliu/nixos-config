@@ -1,8 +1,32 @@
 {
+  pkgs,
+  ...
+}:
+{
   xdg = {
+    # Set Yazi as default file chooser
+    configFile."xdg-desktop-portal-termfilechooser/config".text = ''
+      [filechooser]
+      cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+      default_dir=$HOME
+    '';
+
+    # Configure XDG desktop portal
+    portal = {
+      enable = true;
+      extraPortals = [
+        pkgs.xdg-desktop-portal-termfilechooser
+        pkgs.xdg-desktop-portal-gtk
+      ];
+      config.niri = {
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+      };
+    };
+
+    # Configure default application per file type
     mimeApps = {
       enable = true;
-
       defaultApplications = {
         # Image
         "image/png" = [ "imv.desktop" ];

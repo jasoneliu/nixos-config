@@ -194,10 +194,26 @@ in
             # Open the Firefox picture-in-picture player as floating by default
             window-rule = {
               match._props = {
-                app-id = "firefox$";
+                app-id = "^firefox$";
                 title = "^Picture-in-Picture$";
               };
               open-floating = true;
+            };
+          }
+          {
+            # Open Yazi as floating when opened as file chooser
+            window-rule = {
+              match._props = {
+                app-id = "^kitty$";
+                title = "^termfilechooser$";
+              };
+              open-floating = true;
+              default-column-width = {
+                proportion = 0.5;
+              };
+              default-window-height = {
+                proportion = 0.5;
+              };
             };
           }
         ];
