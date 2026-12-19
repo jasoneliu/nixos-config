@@ -20,7 +20,7 @@
       };
       NewTabPage = false;
 
-      # Configure Firefox suggest
+      # Disable some options in Firefox suggest
       FirefoxSuggest = {
         WebSuggestions = false;
         SponsoredSuggestions = false;
@@ -67,6 +67,16 @@
       id = 0;
       name = "default";
       isDefault = true;
+
+      # Disable some search engines
+      search = {
+        force = true;
+        engines = {
+          "bing".metaData.hidden = true;
+          "ebay".metaData.hidden = true;
+          "perplexity".metaData.hidden = true;
+        };
+      };
 
       settings = {
         "browser.aboutConfig.showWarning" = false;
