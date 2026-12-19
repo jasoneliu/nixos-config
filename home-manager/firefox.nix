@@ -16,6 +16,7 @@
 
       settings = {
         "browser.search.region" = "US";
+        "browser.shell.checkDefaultBrowser" = false;
         "browser.startup.page" = 3; # Open previous windows and tabs
         "browser.aboutConfig.showWarning" = false;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
