@@ -54,6 +54,12 @@
         "browser.search.region" = "US";
         "browser.aboutConfig.showWarning" = false;
         "signon.management.page.breach-alerts.enabled" = false;
+
+        # Configure vertical tabs
+        "sidebar.revamp" = true;
+        "sidebar.verticalTabs" = true;
+        "sidebar.visibility" = "always-show";
+
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
 
