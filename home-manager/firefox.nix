@@ -17,8 +17,10 @@
       settings = {
         "browser.search.region" = "US";
         "browser.shell.checkDefaultBrowser" = false;
+        "browser.startup.homepage" = "chrome://browser/content/blanktab.html";
         "browser.startup.page" = 3; # Open previous windows and tabs
         "browser.aboutConfig.showWarning" = false;
+        "browser.newtabpage.enabled" = false;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
 
