@@ -12,6 +12,22 @@
     policies = {
       DontCheckDefaultBrowser = true;
 
+      # Configure new windows and tabs
+      Homepage = {
+        URL = "chrome://browser/content/blanktab.html";
+        StartPage = "previous-session";
+        Locked = true;
+      };
+      NewTabPage = false;
+
+      # Configure Firefox suggest
+      FirefoxSuggest = {
+        WebSuggestions = false;
+        SponsoredSuggestions = false;
+        ImproveSuggest = false;
+        Locked = true;
+      };
+
       # Disable save and autofill for passwords, payments, and addresses
       OfferToSaveLogins = false;
       PasswordManagerEnabled = false;
@@ -35,14 +51,6 @@
       DisablePocket = true;
       DisableRemoteImprovements = true;
       DisableTelemetry = true;
-
-      # Configure new windows and tabs
-      Homepage = {
-        URL = "chrome://browser/content/blanktab.html";
-        StartPage = "previous-session";
-        Locked = true;
-      };
-      NewTabPage = false;
 
       # Enable extensions in private browsing
       ExtensionSettings = {
@@ -82,13 +90,6 @@
     };
   };
 }
-
-# FirefoxSuggest = {
-#   WebSuggestions = false;
-#   SponsoredSuggestions = false;
-#   ImproveSuggest = false;
-#   Locked = true;
-# };
 
 # UserMessaging = {
 #   ExtensionRecommendations = false;
