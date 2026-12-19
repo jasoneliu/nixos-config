@@ -19,7 +19,7 @@ let
     foam = "#9ccfd8";
     iris = "#c4a7e7";
     highlightLow = "#21202e";
-    lighlightMed = "#403d52";
+    highlightMed = "#403d52";
     highlightHigh = "#524f67";
   };
 
