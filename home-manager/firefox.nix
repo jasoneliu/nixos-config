@@ -93,6 +93,7 @@
         "browser.aboutConfig.showWarning" = false;
         "browser.search.region" = "US";
         "browser.urlbar.suggest.trending" = false;
+        "extensions.autoDisableScopes" = 0;
 
         # Configure vertical tabs
         "sidebar.revamp" = true;
@@ -101,6 +102,7 @@
 
         "signon.management.page.breach-alerts.enabled" = false;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+        "xpinstall.signatures.required" = false;
       };
 
       # Install extensions
