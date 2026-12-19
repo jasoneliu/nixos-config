@@ -195,10 +195,16 @@ in
             # Open the Firefox picture-in-picture player as floating by default
             window-rule = {
               match._props = {
-                app-id = "^firefox$";
+                app-id = "^firefox-devedition$";
                 title = "^Picture-in-Picture$";
               };
               open-floating = true;
+              default-column-width = {
+                proportion = 0.2;
+              };
+              default-window-height = {
+                proportion = 0.2;
+              };
             };
           }
           {
