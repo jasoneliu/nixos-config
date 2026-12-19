@@ -7,6 +7,8 @@
   programs.firefox = {
     enable = true;
 
+    package = pkgs.firefox-devedition;
+
     configPath = "${config.xdg.configHome}/mozilla/firefox";
 
     policies = {
@@ -72,9 +74,8 @@
       };
     };
 
-    profiles.default = {
+    profiles.dev-edition-default = {
       id = 0;
-      name = "default";
       isDefault = true;
 
       # Disable some search engines
