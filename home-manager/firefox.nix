@@ -18,6 +18,18 @@
       AutofillCreditCardEnabled = false;
       AutofillAddressEnabled = false;
 
+      # Disable AI features except translation
+      AIControls = {
+        Default = {
+          Value = "blocked";
+          Locked = true;
+        };
+        Translations = {
+          Value = "available";
+          Locked = true;
+        };
+      };
+
       # Disable misc features
       DisableTelemetry = true;
       DisablePocket = true;
