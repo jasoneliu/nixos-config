@@ -9,6 +9,14 @@
 
     configPath = "${config.xdg.configHome}/mozilla/firefox";
 
+    # Disable save and autofill for passwords, payments, and addresses
+    policies = {
+      OfferToSaveLogins = false;
+      PasswordManagerEnabled = false;
+      AutofillCreditCardEnabled = false;
+      AutofillAddressEnabled = false;
+    };
+
     profiles.default = {
       id = 0;
       name = "default";
