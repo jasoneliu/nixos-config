@@ -1,11 +1,12 @@
 {
   lib,
   pkgs,
+  self,
   ...
 }:
 
 let
-  rosePine = import ../lib/rose-pine.nix { inherit lib; };
+  rosePine = import (self + "/lib/rose-pine.nix") { inherit lib; };
 
   defaultTheme = lib.importTOML "${pkgs.yazi-unwrapped.srcs.code_src}/yazi-config/preset/theme-dark.toml";
 

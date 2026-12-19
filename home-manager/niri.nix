@@ -3,11 +3,12 @@
   inputs,
   lib,
   pkgs,
+  self,
   ...
 }:
 
 let
-  rosePine = import ../lib/rose-pine.nix { inherit lib; };
+  rosePine = import (self + "/lib/rose-pine.nix") { inherit lib; };
 in
 {
   wayland.windowManager.niri = {
