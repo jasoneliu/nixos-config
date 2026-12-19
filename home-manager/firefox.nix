@@ -43,6 +43,16 @@
         Locked = true;
       };
       NewTabPage = false;
+
+      # Enable extensions in private browsing
+      ExtensionSettings = {
+        "${pkgs.nur.repos.rycee.firefox-addons.bitwarden.addonId}" = {
+          private_browsing = true;
+        };
+        "${pkgs.nur.repos.rycee.firefox-addons.ublock-origin.addonId}" = {
+          private_browsing = true;
+        };
+      };
     };
 
     profiles.default = {
@@ -63,10 +73,12 @@
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
 
-      extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
-        bitwarden
-        ublock-origin
-      ];
+      extensions = {
+        packages = with pkgs.nur.repos.rycee.firefox-addons; [
+          bitwarden
+          ublock-origin
+        ];
+      };
     };
   };
 }
