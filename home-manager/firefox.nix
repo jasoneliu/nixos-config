@@ -9,12 +9,21 @@
 
     configPath = "${config.xdg.configHome}/mozilla/firefox";
 
-    # Disable save and autofill for passwords, payments, and addresses
     policies = {
+      DontCheckDefaultBrowser = true;
+
+      # Disable save and autofill for passwords, payments, and addresses
       OfferToSaveLogins = false;
       PasswordManagerEnabled = false;
       AutofillCreditCardEnabled = false;
       AutofillAddressEnabled = false;
+
+      # Configure new windows and tabs
+      Homepage = {
+        URL = "chrome://browser/content/blanktab.html";
+        StartPage = "previous-session";
+      };
+      NewTabPage = false;
     };
 
     profiles.default = {
@@ -24,11 +33,7 @@
 
       settings = {
         "browser.search.region" = "US";
-        "browser.shell.checkDefaultBrowser" = false;
-        "browser.startup.homepage" = "chrome://browser/content/blanktab.html";
-        "browser.startup.page" = 3; # Open previous windows and tabs
         "browser.aboutConfig.showWarning" = false;
-        "browser.newtabpage.enabled" = false;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
 
