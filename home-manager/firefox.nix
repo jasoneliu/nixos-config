@@ -69,15 +69,16 @@
       isDefault = true;
 
       settings = {
-        "browser.search.region" = "US";
         "browser.aboutConfig.showWarning" = false;
-        "signon.management.page.breach-alerts.enabled" = false;
+        "browser.search.region" = "US";
+        "browser.urlbar.suggest.trending" = false;
 
         # Configure vertical tabs
         "sidebar.revamp" = true;
         "sidebar.verticalTabs" = true;
         "sidebar.visibility" = "always-show";
 
+        "signon.management.page.breach-alerts.enabled" = false;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
 
