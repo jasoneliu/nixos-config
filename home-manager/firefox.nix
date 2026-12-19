@@ -18,6 +18,11 @@
       AutofillCreditCardEnabled = false;
       AutofillAddressEnabled = false;
 
+      # Disable misc features
+      DisableTelemetry = true;
+      DisablePocket = true;
+      DisableFirefoxStudies = true;
+
       # Configure new windows and tabs
       Homepage = {
         URL = "chrome://browser/content/blanktab.html";
