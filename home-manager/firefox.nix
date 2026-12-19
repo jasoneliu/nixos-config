@@ -16,7 +16,7 @@
 
       # Configure new windows and tabs
       Homepage = {
-        URL = "chrome://browser/content/blanktab.html";
+        URL = "about:newtab";
         StartPage = "previous-session";
         Locked = true;
       };
