@@ -31,9 +31,10 @@
       };
 
       # Disable misc features
-      DisableTelemetry = true;
-      DisablePocket = true;
       DisableFirefoxStudies = true;
+      DisablePocket = true;
+      DisableRemoteImprovements = true;
+      DisableTelemetry = true;
 
       # Configure new windows and tabs
       Homepage = {
