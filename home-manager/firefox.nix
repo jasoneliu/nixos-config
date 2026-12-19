@@ -61,6 +61,15 @@
           private_browsing = true;
         };
       };
+
+      # Disable user messaging
+      UserMessaging = {
+        ExtensionRecommendations = false;
+        FeatureRecommendations = false;
+        UrlbarInterventions = false;
+        SkipOnboarding = true;
+        MoreFromMozilla = false;
+      };
     };
 
     profiles.default = {
@@ -101,11 +110,3 @@
     };
   };
 }
-
-# UserMessaging = {
-#   ExtensionRecommendations = false;
-#   FeatureRecommendations = false;
-#   UrlbarInterventions = false;
-#   SkipOnboarding = true;
-#   MoreFromMozilla = false;
-# };
