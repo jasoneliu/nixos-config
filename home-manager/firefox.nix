@@ -40,6 +40,7 @@
       Homepage = {
         URL = "chrome://browser/content/blanktab.html";
         StartPage = "previous-session";
+        Locked = true;
       };
       NewTabPage = false;
     };
@@ -63,3 +64,18 @@
     };
   };
 }
+
+# FirefoxSuggest = {
+#   WebSuggestions = false;
+#   SponsoredSuggestions = false;
+#   ImproveSuggest = false;
+#   Locked = true;
+# };
+
+# UserMessaging = {
+#   ExtensionRecommendations = false;
+#   FeatureRecommendations = false;
+#   UrlbarInterventions = false;
+#   SkipOnboarding = true;
+#   MoreFromMozilla = false;
+# };
