@@ -83,27 +83,27 @@ in
     };
 
     # Theme based on https://github.com/rose-pine/yazi/blob/main/flavors/rose-pine.yazi/flavor.toml
-    theme = {
+    theme = with rosePine.palette; {
       app = {
         overall = {
-          bg = rosePine.palette.base;
+          bg = base;
         };
       };
 
       mgr = {
         cwd = {
-          fg = rosePine.palette.foam;
+          fg = foam;
         };
 
         # Find
         find_keyword = {
-          fg = rosePine.palette.gold;
+          fg = gold;
           bold = true;
           italic = true;
           underline = true;
         };
         find_position = {
-          fg = rosePine.palette.iris;
+          fg = iris;
           bg = "reset";
           bold = true;
           italic = true;
@@ -116,39 +116,39 @@ in
 
         # Marker
         marker_copied = {
-          fg = rosePine.palette.pine;
-          bg = rosePine.palette.pine;
+          fg = pine;
+          bg = pine;
         };
         marker_cut = {
-          fg = rosePine.palette.love;
-          bg = rosePine.palette.love;
+          fg = love;
+          bg = love;
         };
         marker_marked = {
-          fg = rosePine.palette.rose;
-          bg = rosePine.palette.rose;
+          fg = rose;
+          bg = rose;
         };
         marker_selected = {
-          fg = rosePine.palette.gold;
-          bg = rosePine.palette.gold;
+          fg = gold;
+          bg = gold;
         };
 
         # Count
         count_copied = {
-          fg = rosePine.palette.text;
-          bg = rosePine.palette.pine;
+          fg = text;
+          bg = pine;
         };
         count_cut = {
-          fg = rosePine.palette.text;
-          bg = rosePine.palette.love;
+          fg = text;
+          bg = love;
         };
         count_selected = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.gold;
+          fg = base;
+          bg = gold;
         };
 
         # Border
         border_style = {
-          fg = rosePine.palette.highlightHigh;
+          fg = highlightHigh;
         };
       };
 
@@ -165,123 +165,123 @@ in
 
       tabs = {
         active = {
-          fg = rosePine.palette.text;
-          bg = rosePine.palette.pine;
+          fg = text;
+          bg = pine;
           bold = true;
         };
         inactive = {
-          fg = rosePine.palette.pine;
-          bg = rosePine.palette.text;
+          fg = pine;
+          bg = text;
         };
       };
 
       mode = {
         normal_main = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.foam;
+          fg = base;
+          bg = foam;
           bold = true;
         };
         normal_alt = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.text;
+          fg = base;
+          bg = text;
           bold = true;
         };
 
         # Select mode
         select_main = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.love;
+          fg = base;
+          bg = love;
           bold = true;
         };
         select_alt = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.text;
+          fg = base;
+          bg = text;
           bold = true;
         };
 
         # Unset mode
         unset_main = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.love;
+          fg = base;
+          bg = love;
           bold = true;
         };
         unset_alt = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.text;
+          fg = base;
+          bg = text;
           bold = true;
         };
       };
 
       status = {
         overall = {
-          bg = rosePine.palette.base;
+          bg = base;
         };
 
         # Permissions
         perm_type = {
-          fg = rosePine.palette.iris;
+          fg = iris;
         };
         perm_read = {
-          fg = rosePine.palette.gold;
+          fg = gold;
         };
         perm_write = {
-          fg = rosePine.palette.love;
+          fg = love;
         };
         perm_exec = {
-          fg = rosePine.palette.foam;
+          fg = foam;
         };
 
         # Progress
         progress_label = {
-          fg = rosePine.palette.text;
+          fg = text;
           bold = true;
         };
         progress_normal = {
-          fg = rosePine.palette.pine;
-          bg = rosePine.palette.highlightLow;
+          fg = pine;
+          bg = highlightLow;
         };
       };
 
       which = {
         mask = {
-          bg = rosePine.palette.surface;
+          bg = surface;
         };
         cand = {
-          fg = rosePine.palette.foam;
+          fg = foam;
         };
         rest = {
-          fg = rosePine.palette.muted;
+          fg = muted;
         };
         desc = {
-          fg = rosePine.palette.gold;
+          fg = gold;
         };
         separator_style = {
-          fg = rosePine.palette.muted;
+          fg = muted;
         };
       };
 
       confirm = {
         border = {
-          fg = rosePine.palette.highlightHigh;
+          fg = highlightHigh;
         };
         title = {
-          fg = rosePine.palette.love;
+          fg = love;
           bold = true;
         };
         body = {
-          fg = rosePine.palette.text;
+          fg = text;
         };
         list = {
-          fg = rosePine.palette.text;
+          fg = text;
         };
         btn_yes = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.pine;
+          fg = base;
+          bg = pine;
           bold = true;
         };
         btn_no = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.text;
+          fg = base;
+          bg = text;
           bold = true;
         };
         btn_labels = [
@@ -292,72 +292,72 @@ in
 
       spot = {
         border = {
-          fg = rosePine.palette.highlightHigh;
+          fg = highlightHigh;
         };
         title = {
-          fg = rosePine.palette.foam;
+          fg = foam;
           bold = true;
         };
 
         # Table
         tbl_col = {
-          fg = rosePine.palette.foam;
+          fg = foam;
         };
         tbl_cell = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.gold;
+          fg = base;
+          bg = gold;
           bold = true;
         };
       };
 
       notify = {
         title_info = {
-          fg = rosePine.palette.pine;
+          fg = pine;
         };
         title_warn = {
-          fg = rosePine.palette.gold;
+          fg = gold;
         };
         title_error = {
-          fg = rosePine.palette.love;
+          fg = love;
         };
       };
 
       pick = {
         border = {
-          fg = rosePine.palette.pine;
+          fg = pine;
         };
         active = {
-          fg = rosePine.palette.iris;
+          fg = iris;
           bold = true;
         };
         inactive = {
-          fg = rosePine.palette.subtle;
+          fg = subtle;
         };
       };
 
       input = {
         border = {
-          fg = rosePine.palette.pine;
+          fg = pine;
         };
         title = {
           bold = true;
         };
         value = {
-          fg = rosePine.palette.text;
+          fg = text;
         };
       };
 
       cmp = {
         border = {
-          fg = rosePine.palette.pine;
+          fg = pine;
         };
         active = {
-          bg = rosePine.palette.text;
-          fg = rosePine.palette.base;
+          bg = text;
+          fg = base;
           bold = true;
         };
         inactive = {
-          fg = rosePine.palette.subtle;
+          fg = subtle;
         };
 
         # Icons
@@ -366,13 +366,13 @@ in
 
       tasks = {
         border = {
-          fg = rosePine.palette.pine;
+          fg = pine;
         };
         title = {
           bold = true;
         };
         hovered = {
-          fg = rosePine.palette.iris;
+          fg = iris;
           bold = true;
           reversed = true;
         };
@@ -380,17 +380,17 @@ in
 
       help = {
         on = {
-          fg = rosePine.palette.foam;
+          fg = foam;
         };
         run = {
-          fg = rosePine.palette.iris;
+          fg = iris;
         };
         desc = {
-          fg = rosePine.palette.gold;
+          fg = gold;
         };
         footer = {
-          fg = rosePine.palette.base;
-          bg = rosePine.palette.text;
+          fg = base;
+          bg = text;
         };
       };
 
@@ -399,64 +399,64 @@ in
           # Images
           {
             mime = "**/image/*";
-            fg = rosePine.palette.iris;
+            fg = iris;
           }
 
           # Media
           {
             mime = "**/{audio,video}/*";
-            fg = rosePine.palette.gold;
+            fg = gold;
           }
 
           # Archives
           {
             mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
-            fg = rosePine.palette.love;
+            fg = love;
           }
 
           # Documents
           {
             mime = "**/application/{pdf,doc,rtf}";
-            fg = rosePine.palette.rose;
+            fg = rose;
           }
 
           # Empty files
           {
             mime = "inode/empty";
-            fg = rosePine.palette.love;
+            fg = love;
           }
 
           # Special file
           {
             url = "*";
             is = "orphan";
-            fg = rosePine.palette.base;
-            bg = rosePine.palette.love;
+            fg = base;
+            bg = love;
           }
           {
             url = "*";
             is = "exec";
-            fg = rosePine.palette.foam;
+            fg = foam;
           }
 
           # Dummy file
           {
             url = "*";
             is = "dummy";
-            fg = rosePine.palette.base;
-            bg = rosePine.palette.love;
+            fg = base;
+            bg = love;
           }
           {
             url = "*/";
             is = "dummy";
-            fg = rosePine.palette.base;
-            bg = rosePine.palette.love;
+            fg = base;
+            bg = love;
           }
 
           # Fallback
           {
             url = "*/";
-            fg = rosePine.palette.text;
+            fg = text;
           }
         ];
       };
