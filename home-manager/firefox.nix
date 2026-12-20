@@ -225,7 +225,7 @@ in
         "sidebar.revamp" = true;
         "sidebar.verticalTabs" = true;
         "sidebar.visibility" = "always-show";
-        "sidebar.main.tools" = "bookmarks,history,syncedtabs";
+        "sidebar.main.tools" = "bookmarks,history,${addons.bitwarden.addonId}";
 
         "signon.management.page.breach-alerts.enabled" = false;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
