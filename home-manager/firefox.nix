@@ -162,7 +162,7 @@ in
       };
     };
 
-    profiles.dev-edition-default = {
+    profiles.dev-edition-default = with rosePine.palette; {
       id = 0;
       isDefault = true;
 
@@ -194,8 +194,8 @@ in
 
         "signon.management.page.breach-alerts.enabled" = false;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-        "ui.textSelectBackground" = rosePine.palette.rose;
-        "ui.textSelectForeground" = rosePine.palette.base;
+        "ui.textSelectBackground" = rose;
+        "ui.textSelectForeground" = base;
         "widget.use-xdg-desktop-portal.settings" = 0;
         "xpinstall.signatures.required" = false;
       };
@@ -204,10 +204,10 @@ in
       userChrome = ''
         /* Override global color tokens */
         :root {
-          --button-text-color-primary: ${rosePine.palette.base} !important;
-          --color-accent-primary: ${rosePine.palette.rose} !important;
-          --color-accent-primary-hover: ${rosePine.palette.rose} !important;
-          --color-accent-primary-active: ${rosePine.palette.rose} !important;
+          --button-text-color-primary: ${base} !important;
+          --color-accent-primary: ${rose} !important;
+          --color-accent-primary-hover: ${rose} !important;
+          --color-accent-primary-active: ${rose} !important;
         }
       '';
 
@@ -216,7 +216,7 @@ in
         /* Set new tab background color */
         @-moz-document url("about:newtab") {
           html {
-            background-color: ${rosePine.palette.surface};
+            background-color: ${surface};
           }
         }
 
@@ -225,45 +225,45 @@ in
           /* Override global color tokens */
           :root {
             /* Surfaces */
-            --background-color-box: ${rosePine.palette.surface} !important;
-            --background-color-canvas: ${rosePine.palette.base} !important;
-            --background-color-list-item-hover: ${rosePine.palette.overlay} !important;
-            --border-color: ${rosePine.palette.highlightHigh} !important;
+            --background-color-box: ${surface} !important;
+            --background-color-canvas: ${base} !important;
+            --background-color-list-item-hover: ${overlay} !important;
+            --border-color: ${highlightHigh} !important;
 
             /* Buttons */
-            --button-background-color-active: ${rosePine.palette.highlightMed} !important;
-            --button-background-color-hover: ${rosePine.palette.overlay} !important;
-            --button-text-color-primary: ${rosePine.palette.base} !important;
+            --button-background-color-active: ${highlightMed} !important;
+            --button-background-color-hover: ${overlay} !important;
+            --button-text-color-primary: ${base} !important;
 
             /* Accents */
-            --color-accent-primary: ${rosePine.palette.rose} !important;
-            --color-accent-primary-hover: ${rosePine.palette.rose} !important;
-            --color-accent-primary-active: ${rosePine.palette.rose} !important;
+            --color-accent-primary: ${rose} !important;
+            --color-accent-primary-hover: ${rose} !important;
+            --color-accent-primary-active: ${rose} !important;
 
             /* Inputs */
-            --input-border-color: ${rosePine.palette.highlightHigh} !important;
+            --input-border-color: ${highlightHigh} !important;
 
             /* Tables */
-            --table-background-color: ${rosePine.palette.surface} !important;
-            --table-border-color: ${rosePine.palette.highlightHigh} !important;
-            --table-row-background-color-alternate: ${rosePine.palette.surface} !important;
+            --table-background-color: ${surface} !important;
+            --table-border-color: ${highlightHigh} !important;
+            --table-row-background-color-alternate: ${surface} !important;
 
             /* Text */
-            --text-color: ${rosePine.palette.text} !important;
-            --text-color-deemphasized: ${rosePine.palette.subtle} !important;
+            --text-color: ${text} !important;
+            --text-color-deemphasized: ${subtle} !important;
           }
 
           /* Override box button/link color tokens */
           moz-box-button,
           moz-box-link {
-            --box-button-background-color-active: ${rosePine.palette.highlightMed} !important;
-            --box-button-background-color-hover: ${rosePine.palette.overlay} !important;
+            --box-button-background-color-active: ${highlightMed} !important;
+            --box-button-background-color-hover: ${overlay} !important;
           }
 
           /* Override sidebar navigation button color tokens */
           moz-page-nav-button {
-            --page-nav-button-background-color-active: ${rosePine.palette.highlightMed} !important;
-            --page-nav-button-background-color-hover: ${rosePine.palette.overlay} !important;
+            --page-nav-button-background-color-active: ${highlightMed} !important;
+            --page-nav-button-background-color-hover: ${overlay} !important;
           }
         }
       '';
