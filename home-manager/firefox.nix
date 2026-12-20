@@ -223,10 +223,40 @@ in
         @-moz-document url-prefix("about:") {
           /* Override global color tokens */
           :root {
+            /* Surfaces */
+            --background-color-box: ${rosePine.palette.surface} !important;
+            --background-color-canvas: ${rosePine.palette.base} !important;
+            --background-color-list-item-hover: ${rosePine.palette.overlay} !important;
+            --border-color: ${rosePine.palette.highlightHigh} !important;
+
+            /* Buttons */
+            --button-background-color-active: ${rosePine.palette.highlightMed} !important;
+            --button-background-color-hover: ${rosePine.palette.overlay} !important;
             --button-text-color-primary: ${rosePine.palette.base} !important;
+
+            /* Accents */
             --color-accent-primary: ${rosePine.palette.rose} !important;
             --color-accent-primary-hover: ${rosePine.palette.rose} !important;
             --color-accent-primary-active: ${rosePine.palette.rose} !important;
+
+            /* Inputs */
+            --input-border-color: ${rosePine.palette.highlightHigh} !important;
+
+            /* Tables */
+            --table-background-color: ${rosePine.palette.surface} !important;
+            --table-border-color: ${rosePine.palette.highlightHigh} !important;
+            --table-row-background-color-alternate: ${rosePine.palette.surface} !important;
+
+            /* Text */
+            --text-color: ${rosePine.palette.text} !important;
+            --text-color-deemphasized: ${rosePine.palette.subtle} !important;
+          }
+
+          /* Override box button/link color tokens */
+          moz-box-button,
+          moz-box-link {
+            --box-button-background-color-active: ${rosePine.palette.highlightMed} !important;
+            --box-button-background-color-hover: ${rosePine.palette.overlay} !important;
           }
 
           /* Override sidebar navigation button color tokens */
