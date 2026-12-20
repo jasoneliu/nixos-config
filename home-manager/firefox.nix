@@ -186,10 +186,11 @@ in
         "extensions.autoDisableScopes" = 0;
         "extensions.activeThemeID" = firefoxThemeId;
 
-        # Configure vertical tabs
+        # Configure sidebar and vertical tabs
         "sidebar.revamp" = true;
         "sidebar.verticalTabs" = true;
         "sidebar.visibility" = "always-show";
+        "sidebar.main.tools" = "bookmarks,history,syncedtabs";
 
         "signon.management.page.breach-alerts.enabled" = false;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
