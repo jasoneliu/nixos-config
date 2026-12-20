@@ -202,12 +202,40 @@ in
         "xpinstall.signatures.required" = false;
       };
 
+      # Customize chrome (shell) styles
+      userChrome = ''
+        /* Override global color tokens */
+        :root {
+          --button-text-color-primary: ${rosePine.palette.base} !important;
+          --color-accent-primary: ${rosePine.palette.rose} !important;
+          --color-accent-primary-hover: ${rosePine.palette.rose} !important;
+          --color-accent-primary-active: ${rosePine.palette.rose} !important;
+        }
+      '';
+
       # Customize page styles
       userContent = ''
         /* Set new tab background color */
         @-moz-document url("about:newtab") {
           html {
             background-color: ${rosePine.palette.surface};
+          }
+        }
+
+        /* Override internal about:... page color tokens */
+        @-moz-document url-prefix("about:") {
+          /* Override global color tokens */
+          :root {
+            --button-text-color-primary: ${rosePine.palette.base} !important;
+            --color-accent-primary: ${rosePine.palette.rose} !important;
+            --color-accent-primary-hover: ${rosePine.palette.rose} !important;
+            --color-accent-primary-active: ${rosePine.palette.rose} !important;
+          }
+
+          /* Override sidebar navigation button color tokens */
+          moz-page-nav-button {
+            --page-nav-button-background-color-active: ${rosePine.palette.highlightMed} !important;
+            --page-nav-button-background-color-hover: ${rosePine.palette.overlay} !important;
           }
         }
       '';
