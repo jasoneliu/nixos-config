@@ -31,7 +31,6 @@ let
 
       # Tabs
       tab_background_text = subtle;
-      tab_background_separator = love; # safe to remove
       tab_selected = overlay;
       tab_text = text;
       tab_line = rose;
@@ -40,9 +39,8 @@ let
       # Toolbar
       toolbar = surface;
       toolbar_text = text;
-      toolbar_top_separator = base; # not love
+      toolbar_top_separator = base;
       toolbar_bottom_separator = base;
-      toolbar_vertical_separator = love; # safe to remove
 
       # Address bar
       toolbar_field = surface;
@@ -53,7 +51,6 @@ let
       toolbar_field_border_focus = rose;
       toolbar_field_highlight = rose;
       toolbar_field_highlight_text = base;
-      toolbar_field_separator = love; # safe to remove
 
       # Popups
       popup = surface;
