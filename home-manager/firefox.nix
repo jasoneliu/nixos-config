@@ -9,6 +9,8 @@
 let
   rosePine = import (self + "/lib/rose-pine.nix") { inherit lib; };
 
+  addons = pkgs.nur.repos.rycee.firefox-addons;
+
   firefoxThemeId = "rose-pine-theme@local";
 
   # Define theme colors
@@ -90,6 +92,19 @@ let
     sha256 = builtins.hashFile "sha256" firefoxThemeXpi;
     meta = { };
   };
+
+  # Convert an addon to its toolbar ID, used to configure its placement in the toolbar
+  # Examples:
+  # - "uBlock0@raymondhill.net" -> "ublock0_raymondhill_net-browser-action"
+  # - "{446900e4-71c2-419f-a6a7-df9c091e268b}" -> "_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action"
+  convertAddonToToolbarId =
+    addon:
+    "${
+      lib.toLower (builtins.replaceStrings [ "@" "." "{" "}" ] [ "_" "_" "_" "_" ] addon.addonId)
+    }-browser-action";
+
+  bitwardenToolbarId = convertAddonToToolbarId addons.bitwarden;
+  ublockToolbarId = convertAddonToToolbarId addons.ublock-origin;
 in
 {
   programs.firefox = {
@@ -144,10 +159,10 @@ in
 
       # Enable extensions in private browsing
       ExtensionSettings = {
-        "${pkgs.nur.repos.rycee.firefox-addons.bitwarden.addonId}" = {
+        "${addons.bitwarden.addonId}" = {
           private_browsing = true;
         };
-        "${pkgs.nur.repos.rycee.firefox-addons.ublock-origin.addonId}" = {
+        "${addons.ublock-origin.addonId}" = {
           private_browsing = true;
         };
       };
@@ -181,6 +196,26 @@ in
         "browser.aboutConfig.showWarning" = false;
         "browser.search.region" = "US";
         "browser.urlbar.suggest.trending" = false;
+
+        # Configure toolbar
+        "browser.uiCustomization.state" = builtins.toJSON {
+          placements = {
+            nav-bar = [
+              "sidebar-button"
+              "back-button"
+              "forward-button"
+              "customizableui-special-spring1"
+              "urlbar-container"
+              "customizableui-special-spring2"
+              "downloads-button"
+              "unified-extensions-button"
+              bitwardenToolbarId
+              ublockToolbarId
+            ];
+          };
+          currentVersion = 28;
+        };
+
         "devtools.chrome.enabled" = true;
         "devtools.debugger.remote-enabled" = true;
         "extensions.autoDisableScopes" = 0;
@@ -208,6 +243,16 @@ in
           --color-accent-primary: ${rose} !important;
           --color-accent-primary-hover: ${rose} !important;
           --color-accent-primary-active: ${rose} !important;
+        }
+
+        /* Hide vertical spacer in toolbar */
+        #vertical-spacer {
+          display: none !important;
+        }
+
+        /* Hide close button in toolbar */
+        .titlebar-close {
+          display: none !important;
         }
       '';
 
@@ -270,7 +315,7 @@ in
 
       # Install extensions
       extensions.packages =
-        (with pkgs.nur.repos.rycee.firefox-addons; [
+        (with addons; [
           bitwarden
           ublock-origin
         ])
