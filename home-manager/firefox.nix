@@ -167,6 +167,9 @@ in
         };
       };
 
+      # Hide bookmarks toolbar by default
+      DisplayBookmarksToolbar = "never";
+
       # Disable user messaging
       UserMessaging = {
         ExtensionRecommendations = false;
