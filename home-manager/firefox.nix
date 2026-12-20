@@ -25,11 +25,11 @@ let
       frame_inactive = base;
 
       # Sidebar
-      sidebar = base;
+      sidebar = surface;
       sidebar_text = text;
-      sidebar_border = overlay;
-      sidebar_highlight = overlay;
-      sidebar_highlight_text = rose;
+      sidebar_border = surface;
+      sidebar_highlight = highlightMed;
+      sidebar_highlight_text = text;
 
       # Tabs
       tab_background_text = subtle;
