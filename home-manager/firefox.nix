@@ -196,6 +196,9 @@ in
 
         "signon.management.page.breach-alerts.enabled" = false;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+        "ui.textSelectBackground" = rosePine.palette.rose;
+        "ui.textSelectForeground" = rosePine.palette.base;
+        "widget.use-xdg-desktop-portal.settings" = 0;
         "xpinstall.signatures.required" = false;
       };
 
