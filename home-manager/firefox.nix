@@ -202,6 +202,16 @@ in
         "xpinstall.signatures.required" = false;
       };
 
+      # Customize page styles
+      userContent = ''
+        /* Set new tab background color */
+        @-moz-document url("about:newtab") {
+          html {
+            background-color: ${rosePine.palette.surface};
+          }
+        }
+      '';
+
       # Install extensions
       extensions.packages =
         (with pkgs.nur.repos.rycee.firefox-addons; [
