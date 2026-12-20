@@ -1,8 +1,99 @@
 {
   config,
+  lib,
   pkgs,
+  self,
   ...
 }:
+
+let
+  rosePine = import (self + "/lib/rose-pine.nix") { inherit lib; };
+
+  firefoxThemeId = "rose-pine-theme@local";
+
+  # Define theme colors
+  firefoxThemeManifest = builtins.toJSON {
+    manifest_version = 2;
+    name = "Rosé Pine";
+    version = "1.0";
+    browser_specific_settings.gecko.id = firefoxThemeId;
+    theme.colors = with rosePine.palette; {
+      # Frame
+      frame = base;
+      frame_inactive = base;
+
+      # Sidebar
+      sidebar = base;
+      sidebar_text = text;
+      sidebar_border = overlay;
+      sidebar_highlight = overlay;
+      sidebar_highlight_text = rose;
+
+      # Tabs
+      tab_background_text = subtle;
+      tab_background_separator = love; # safe to remove
+      tab_selected = overlay;
+      tab_text = text;
+      tab_line = rose;
+      tab_loading = rose;
+
+      # Toolbar
+      toolbar = surface;
+      toolbar_text = text;
+      toolbar_top_separator = base; # not love
+      toolbar_bottom_separator = base;
+      toolbar_vertical_separator = love; # safe to remove
+
+      # Address bar
+      toolbar_field = surface;
+      toolbar_field_text = text;
+      toolbar_field_border = highlightHigh;
+      toolbar_field_focus = surface;
+      toolbar_field_text_focus = text;
+      toolbar_field_border_focus = rose;
+      toolbar_field_highlight = rose;
+      toolbar_field_highlight_text = base;
+      toolbar_field_separator = love; # safe to remove
+
+      # Popups
+      popup = surface;
+      popup_text = text;
+      popup_border = highlightHigh;
+      popup_highlight = highlightMed;
+      popup_highlight_text = rose;
+
+      # Buttons
+      button_background_hover = overlay;
+      button_background_active = highlightMed;
+
+      # Icons
+      icons = subtle;
+      icons_attention = rose;
+    };
+  };
+
+  # Package the manifest into an .xpi file
+  firefoxThemeXpi =
+    pkgs.runCommand "rose-pine-theme.xpi"
+      {
+        nativeBuildInputs = [ pkgs.zip ];
+      }
+      ''
+        mkdir -p theme
+        cp ${pkgs.writeText "manifest.json" firefoxThemeManifest} theme/manifest.json
+        (cd theme && zip -r "$out" manifest.json)
+      '';
+
+  # Convert .xpi file into a Firefox theme
+  firefoxTheme = pkgs.nur.repos.rycee.firefox-addons.buildFirefoxXpiAddon {
+    pname = "rose-pine-firefox-theme";
+    version = "1.0";
+    addonId = firefoxThemeId;
+    url = "file://${firefoxThemeXpi}";
+    sha256 = builtins.hashFile "sha256" firefoxThemeXpi;
+    meta = { };
+  };
+in
 {
   programs.firefox = {
     enable = true;
@@ -94,6 +185,7 @@
         "browser.search.region" = "US";
         "browser.urlbar.suggest.trending" = false;
         "extensions.autoDisableScopes" = 0;
+        "extensions.activeThemeID" = firefoxThemeId;
 
         # Configure vertical tabs
         "sidebar.revamp" = true;
@@ -106,12 +198,14 @@
       };
 
       # Install extensions
-      extensions = {
-        packages = with pkgs.nur.repos.rycee.firefox-addons; [
+      extensions.packages =
+        (with pkgs.nur.repos.rycee.firefox-addons; [
           bitwarden
           ublock-origin
+        ])
+        ++ [
+          firefoxTheme
         ];
-      };
     };
   };
 }
