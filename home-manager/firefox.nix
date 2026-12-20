@@ -184,7 +184,8 @@ in
         "browser.aboutConfig.showWarning" = false;
         "browser.search.region" = "US";
         "browser.urlbar.suggest.trending" = false;
-        "extensions.autoDisableScopes" = 0;
+        "devtools.chrome.enabled" = true;
+        "devtools.debugger.remote-enabled" = true;
         "extensions.activeThemeID" = firefoxThemeId;
 
         # Configure vertical tabs
